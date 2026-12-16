@@ -1,8 +1,8 @@
-# Pressente Ponto — REP-P
+# PresPonto — REP-P
 
 Registrador Eletrônico de Ponto via Programa (Portaria MTP 671/2021), feito para
 ser **o programa registrado no INPI** e servir, por API, ao Pressente, ao Exxen,
-ao Redalis e a quem licenciar só o ponto. *Nome provisório.*
+ao Redalis e a quem licenciar só o ponto.
 
 Este repositório não importa nada dos outros sistemas, e nenhum deles escreve
 no banco daqui: eles **batem o ponto e leem** pela API.
@@ -70,9 +70,9 @@ Os botões ficam em **Actions** no GitHub (copie antes os arquivos de
 
 1. Cadastre em Settings → Secrets and variables → Actions: os secrets
    `PONTO_VM_HOST`, `PONTO_VM_USER`, `PONTO_VM_SSH_KEY` (os mesmos do servidor
-   da plataforma) e a variável `PONTO_HOST_PUBLICO` (ex.: `ponto.pressente.com.br`).
+   da plataforma) e a variável `PONTO_HOST_PUBLICO` (ex.: `api.presponto.com.br`).
 2. Aponte o DNS desse endereço para o IP da VM.
-3. **Publicar o Pressente Ponto → 2 (instalar pela primeira vez)**.
+3. **Publicar o PresPonto → 2 (instalar pela primeira vez)**.
 4. Depois, a cada versão nova: **3 (publicar)**. Para conferir: **1**.
    Backup e expurgo das fotos vencidas: **5**.
 

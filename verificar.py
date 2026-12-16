@@ -1,4 +1,4 @@
-"""A bateria do Pressente Ponto: os testes passam, e cada regra quebrada de
+"""A bateria do PresPonto: os testes passam, e cada regra quebrada de
 propósito é pega.
 
 Roda numa CÓPIA do repositório (pasta temporária): nenhum arquivo real é

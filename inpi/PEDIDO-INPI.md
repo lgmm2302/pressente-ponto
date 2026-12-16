@@ -7,8 +7,8 @@ documentação técnica, e o certificado sai em até 10 dias depois do pedido.
 
 ## Antes do pedido (uma vez)
 
-- [ ] **Nome definitivo do produto.** O nome vai no título do registro, no
-      comprovante e no atestado. Hoje: «Pressente Ponto» (provisório).
+- [x] **Nome definitivo do produto.** O nome vai no título do registro, no
+      comprovante e no atestado. Definido em 16/12/2026: «PresPonto».
 - [ ] **Titular.** A empresa que será dona do programa (CNPJ). Autores: as
       pessoas que criaram o programa — conferir com o advogado como declarar a
       autoria de um programa escrito com assistência de IA.
@@ -44,7 +44,7 @@ documentação técnica, e o certificado sai em até 10 dias depois do pedido.
 
 | Campo | Valor |
 | --- | --- |
-| Título | Pressente Ponto - Registrador Eletrônico de Ponto via Programa (REP-P) |
+| Título | PresPonto - Registrador Eletrônico de Ponto via Programa (REP-P) |
 | Data de criação | 07/11/2026 |
 | Data de publicação | a do primeiro uso por um cliente (ou deixar sem, se ainda não publicado) |
 | Linguagens | Python; SQL |

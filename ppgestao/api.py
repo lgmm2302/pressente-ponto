@@ -2,7 +2,7 @@
 
 Sem estado: cada pedido traz os dados e recebe a resposta. Quem guarda escala,
 banco e cadastros é o sistema integrado (ou, no produto avulso, o tratamento).
-Assim o mesmo motor serve a todos e a licença do Pressente Ponto vale sozinha.
+Assim o mesmo motor serve a todos e a licença do PresPonto vale sozinha.
 
     POST /v1/gestao/escala/planejar     propõe a escala do período
     POST /v1/gestao/escala/validar      confere uma escala (a proposta ou a mexida à mão)

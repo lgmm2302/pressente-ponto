@@ -1,6 +1,6 @@
 # Os botões do GitHub (workflows)
 
-Estes dois arquivos são os botões do Pressente Ponto no GitHub. Por segurança,
+Estes dois arquivos são os botões do PresPonto no GitHub. Por segurança,
 o Claude não grava direto na pasta `.github`; copie-os uma vez:
 
 1. No Explorador de Arquivos, abra `Documents\GitHub\pressente-ponto`.
@@ -10,4 +10,4 @@ o Claude não grava direto na pasta `.github`; copie-os uma vez:
 
 Depois disso, em github.com/lgmm2302/pressente-ponto → **Actions** aparecem:
 - **Testes**: roda sozinho a cada envio.
-- **Publicar o Pressente Ponto**: o botão, com as opções 1 a 5.
+- **Publicar o PresPonto**: o botão, com as opções 1 a 5.

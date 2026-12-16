@@ -1,6 +1,6 @@
-# Pressente Ponto — Programa de Tratamento · Documentação técnica
+# PresPonto — Programa de Tratamento · Documentação técnica
 
-Programa de computador: **Pressente Ponto — Programa de Tratamento de Registro
+Programa de computador: **PresPonto — Programa de Tratamento de Registro
 de Ponto (PTRP)**. Versão registrada: a de `ptrp/__init__.py` (`VERSAO`).
 Linguagens: Python 3.10+ e SQL (PostgreSQL 14+).
 

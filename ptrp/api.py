@@ -124,7 +124,7 @@ def criar_app(config: Config | None = None, assinador: assinatura.Assinador | No
         yield
         await estado["pool"].close()
 
-    app = FastAPI(title="Pressente Ponto — Programa de Tratamento", lifespan=ciclo)
+    app = FastAPI(title="PresPonto — Programa de Tratamento", lifespan=ciclo)
 
     async def conexao():
         async with estado["pool"].acquire() as c:

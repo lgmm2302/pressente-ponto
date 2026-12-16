@@ -23,7 +23,7 @@ def gerar(pasta: Path) -> tuple[Path, Path]:
     chave = rsa.generate_private_key(public_exponent=65537, key_size=2048)
     nome = x509.Name([
         x509.NameAttribute(NameOID.COUNTRY_NAME, "BR"),
-        x509.NameAttribute(NameOID.ORGANIZATION_NAME, "Pressente Ponto - TESTE"),
+        x509.NameAttribute(NameOID.ORGANIZATION_NAME, "PresPonto - TESTE"),
         x509.NameAttribute(NameOID.COMMON_NAME, "CERTIFICADO DE TESTE - SEM VALOR LEGAL"),
     ])
     agora = datetime.now(timezone.utc)

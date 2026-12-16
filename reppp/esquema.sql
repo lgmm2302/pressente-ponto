@@ -1,4 +1,4 @@
--- Pressente Ponto — o armazenamento dos registros de ponto (ARP).
+-- PresPonto — o armazenamento dos registros de ponto (ARP).
 --
 -- Regra que este esquema impõe sozinho, sem depender do código: o que foi
 -- gravado em `registros` e `comprovantes` NUNCA muda nem some. UPDATE, DELETE

@@ -101,4 +101,4 @@ def test_hora_saude_e_versao(cliente):
     assert "agora" in cliente.get("/v1/hora").json()
     assert cliente.get("/v1/saude").json() == {"ok": True}
     v = cliente.get("/v1/versao").json()
-    assert "commit" in v and v["versao"] == "1.0.0" and v["programa"] == "Pressente Ponto - REP-P"
+    assert "commit" in v and v["versao"] == "1.0.0" and v["programa"] == "PresPonto - REP-P"
