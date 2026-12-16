@@ -55,7 +55,7 @@ def test_versao_registrada_nao_muda_escondida(chave):
 def test_atestado_preenchido_e_recusa_sem_quem_assina():
     emp = f.Empregador(1, "11222333000181", "Colégio Aurora & Cia Ltda")
     dev = atestado.Desenvolvedor("FPM Tech Solutions Ltda", 1, "11222333000181", "Fulano Representante", "Beltrano Técnico")
-    pdf = atestado.montar(empresa=emp, desenvolvedor=dev, numero_inpi="BR512026001234-5", nome_do_programa="Pressente Ponto - REP-P",
+    pdf = atestado.montar(empresa=emp, desenvolvedor=dev, numero_inpi="BR512026001234-5", nome_do_programa="PresPonto - REP-P",
                           certificado_titular="CN=Teste", certificado_sha256="AB:CD",
                           emitido_em=datetime(2026, 11, 8, tzinfo=timezone.utc))
     for trecho in (b"Atestado T", b"11.222.333/0001-81", b"BR512026001234-5", b"Fulano Representante",

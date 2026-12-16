@@ -1,6 +1,6 @@
-# Pressente Ponto — REP-P · Documentação técnica
+# PresPonto — REP-P · Documentação técnica
 
-Programa de computador: **Pressente Ponto — Registrador Eletrônico de Ponto via
+Programa de computador: **PresPonto — Registrador Eletrônico de Ponto via
 Programa (REP-P)**. Versão registrada: a de `reppp/__init__.py` (`VERSAO`).
 Linguagens: Python 3.10+ e SQL (PostgreSQL 14+).
 

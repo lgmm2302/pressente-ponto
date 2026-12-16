@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # ─────────────────────────────────────────────────────────────────────────────
-# Pressente Ponto — instalação, publicação e manutenção na VM (Ubuntu).
+# PresPonto — instalação, publicação e manutenção na VM (Ubuntu).
 #
-# Quem chama é o botão «Publicar o Pressente Ponto» (GitHub Actions), depois
+# Quem chama é o botão «Publicar o PresPonto» (GitHub Actions), depois
 # de copiar o código para ~/_ponto_novo. Ações:
 #
 #   verificar   só lê: serviços, saúde, versão no ar, Caddy, banco
@@ -77,7 +77,7 @@ anterior_valida() {
 
 # ─────────────────────────────────────────────────────────────────────────────
 verificar() {
-  titulo "Pressente Ponto — verificação (só leitura)"
+  titulo "PresPonto — verificação (só leitura)"
   for u in "$UNIT_REP" "$UNIT_TRAT"; do
     if systemctl cat "$u" >/dev/null 2>&1; then
       echo "[serviço] $u: $(systemctl is-active "$u" || true)"
@@ -115,7 +115,7 @@ verificar() {
 
 # ─────────────────────────────────────────────────────────────────────────────
 configurar_caddy() {
-  [ -n "$HOST_PUBLICO" ] || falha "falta a variável PONTO_HOST_PUBLICO (ex.: ponto.pressente.com.br)."
+  [ -n "$HOST_PUBLICO" ] || falha "falta a variável PONTO_HOST_PUBLICO (ex.: api.presponto.com.br)."
   local bloco destino backup
   bloco="$(cat <<CADDY
 $MARCA_CADDY
@@ -178,7 +178,7 @@ UNIT
 }
 
 instalar() {
-  titulo "Pressente Ponto — instalação"
+  titulo "PresPonto — instalação"
   precisa_sudo
   [ -d "$NOVO" ] || falha "o código não chegou em $NOVO."
   command -v psql >/dev/null || falha "PostgreSQL não está instalado nesta VM."
@@ -237,8 +237,8 @@ SQL
     echo "[fotos] chave de cifragem gerada em $ETC/rep.env (não exibida). Guarde uma cópia: sem ela, fotos antigas não abrem."
   fi
 
-  escrever_unit "$UNIT_REP" "Pressente Ponto - REP-P" rep.env "reppp.api:criar_app" "$PORTA_REP" ""
-  escrever_unit "$UNIT_TRAT" "Pressente Ponto - Programa de Tratamento" ptrp.env "ptrp.api:criar_app" "$PORTA_TRAT" "$UNIT_REP.service"
+  escrever_unit "$UNIT_REP" "PresPonto - REP-P" rep.env "reppp.api:criar_app" "$PORTA_REP" ""
+  escrever_unit "$UNIT_TRAT" "PresPonto - Programa de Tratamento" ptrp.env "ptrp.api:criar_app" "$PORTA_TRAT" "$UNIT_REP.service"
   sudo -n systemctl daemon-reload
   sudo -n systemctl enable "$UNIT_REP" "$UNIT_TRAT" >/dev/null 2>&1
 
@@ -268,7 +268,7 @@ trocar_para() {
 }
 
 publicar() {
-  titulo "Pressente Ponto — publicar"
+  titulo "PresPonto — publicar"
   precisa_sudo
   [ -d "$NOVO" ] || falha "o código não chegou em $NOVO."
   sudo -n test -f "$ETC/dono.env" || falha "o ponto ainda não foi instalado nesta VM: rode a opção «instalar»."
@@ -311,7 +311,7 @@ publicar() {
 }
 
 voltar() {
-  titulo "Pressente Ponto — voltar para a versão anterior"
+  titulo "PresPonto — voltar para a versão anterior"
   precisa_sudo
   local anterior atual
   anterior="$(anterior_valida || true)"
@@ -325,7 +325,7 @@ voltar() {
 }
 
 backup() {
-  titulo "Pressente Ponto — backup do banco"
+  titulo "PresPonto — backup do banco"
   precisa_sudo
   local destino="$HOME/backups-ponto" arq
   mkdir -p "$destino"
@@ -342,7 +342,7 @@ backup() {
 
 # ─────────────────────────────────────────────────────────────────────────────
 cadastrar() {
-  titulo "Pressente Ponto — cadastrar empresa (estabelecimento)"
+  titulo "PresPonto — cadastrar empresa (estabelecimento)"
   precisa_sudo
   sudo -n test -f "$ETC/rep.env" || falha "o ponto ainda não foi instalado nesta VM: rode a opção «instalar»."
   local adm
@@ -365,7 +365,7 @@ except urllib.error.HTTPError as e:
     raise SystemExit(f"ERRO: o REP-P recusou ({e.code}): {detalhe}")
 print(f"[ok] empresa cadastrada (estabelecimento {d['id']}).")
 print("")
-print("CHAVE DO ESTABELECIMENTO (aparece só agora — copie para o ExxenOS, em Ponto › Pressente Ponto):")
+print("CHAVE DO ESTABELECIMENTO (aparece só agora — copie para o ExxenOS, em Ponto › PresPonto):")
 print(d["chave"])
 print("")
 print("Depois de copiar, apague o registro desta execução no GitHub (… › Delete all logs).")

@@ -1,7 +1,7 @@
 [project]
 name = "pressente-ponto"
 version = "0.1.0"
-description = "Pressente Ponto — Registrador Eletrônico de Ponto via Programa (REP-P), Portaria MTP 671/2021. Nome provisório."
+description = "PresPonto — Registrador Eletrônico de Ponto via Programa (REP-P), Portaria MTP 671/2021."
 requires-python = ">=3.10"
 dependencies = [
     "fastapi>=0.110",

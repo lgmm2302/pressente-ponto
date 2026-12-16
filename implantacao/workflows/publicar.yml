@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────────────────────
-# PRESSENTE PONTO · PUBLICAR — o botão (Actions → «Publicar o Pressente Ponto»
+# PRESPONTO · PUBLICAR — o botão (Actions → «Publicar o PresPonto»
 # → Run workflow → escolha o que fazer).
 #
 # Roda na VM da plataforma Pressente, ao lado das escolas, mas com banco,
@@ -10,11 +10,11 @@
 # Para ligar, cadastre em Settings → Secrets and variables → Actions:
 #   Secrets:   PONTO_VM_HOST, PONTO_VM_USER, PONTO_VM_SSH_KEY
 #              (os mesmos valores do servidor da plataforma)
-#   Variables: PONTO_HOST_PUBLICO  (ex.: ponto.pressente.com.br — o DNS desse
+#   Variables: PONTO_HOST_PUBLICO  (ex.: api.presponto.com.br — o DNS desse
 #              nome precisa apontar para a VM)
 # Sem eles, o botão para no primeiro passo e diz o que falta.
 # ─────────────────────────────────────────────────────────────────────────────
-name: Publicar o Pressente Ponto
+name: Publicar o PresPonto
 
 on:
   workflow_dispatch:

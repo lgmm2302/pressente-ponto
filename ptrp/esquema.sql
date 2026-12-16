@@ -1,4 +1,4 @@
--- Pressente Ponto — Programa de Tratamento de Registro de Ponto (PTRP).
+-- PresPonto — Programa de Tratamento de Registro de Ponto (PTRP).
 --
 -- O PTRP NUNCA mexe nas tabelas do REP-P (`registros`, `comprovantes`): ele
 -- só as lê. Tudo o que o tratamento faz — incluir uma marcação esquecida,

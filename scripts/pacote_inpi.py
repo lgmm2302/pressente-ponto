@@ -53,9 +53,9 @@ class Programa:
 
 
 PROGRAMAS = {
-    "rep-p": Programa("rep-p", "Pressente Ponto - Registrador Eletrônico de Ponto via Programa (REP-P)", "reppp",
+    "rep-p": Programa("rep-p", "PresPonto - Registrador Eletrônico de Ponto via Programa (REP-P)", "reppp",
                       ("inpi/DOCUMENTACAO-TECNICA-REP-P.md", "LICENCA.md")),
-    "tratamento": Programa("tratamento", "Pressente Ponto - Programa de Tratamento de Registro de Ponto", "ptrp",
+    "tratamento": Programa("tratamento", "PresPonto - Programa de Tratamento de Registro de Ponto", "ptrp",
                            ("inpi/DOCUMENTACAO-TECNICA-TRATAMENTO.md", "LICENCA.md")),
 }
 

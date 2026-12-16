@@ -1,6 +1,6 @@
 # Licença
 
-Pressente Ponto — programa de computador proprietário.
+PresPonto — programa de computador proprietário.
 
 Todos os direitos reservados ao titular indicado no registro do programa no
 INPI. É proibido copiar, modificar, distribuir ou usar este código, no todo ou
