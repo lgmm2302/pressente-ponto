@@ -59,6 +59,7 @@ Cálculo puro e determinístico; quem aprova é uma pessoa.
 | `ppgestao/escala.py` | Planeja e valida a escala por data: 5x2 e 42 h (EC 141/2026), 8 h/dia, 11 h de interjornada, no máximo 6 dias seguidos, domingos em rodízio por grupo (a regra de cada grupo é da direção), premissas do gestor (gente por faixa, dias sem folga, reforço em datas, restrição de pessoa) e necessidade de gente pelo movimento do PDV |
 | `ppgestao/banco.py` | Banco de horas com vencimento (1, 6 ou 12 meses), débito abatendo o crédito mais antigo, custo de pagar, e sugestão de compensação só onde a loja continua coberta |
 | `ppgestao/indicadores.py` | Pontualidade, assiduidade, cumprimento, absenteísmo, nota e ranking; alertas de férias, atestado, licença, falta, banco e dias seguidos |
+| `ppgestao/rede.py` + `rede_api.py` | A rede: regionais, unidades e setores (`gst_*`), lotação das pessoas com data de início, e a soma dos números por nó — taxa sempre do numerador e do denominador somados; situação de cada unidade na escala 5x2. Chave própria (`X-Chave-Rede`) |
 | `ppgestao/api.py` | `/v1/gestao/...`, servido no processo do tratamento com a chave do estabelecimento; sem estado (cada pedido traz os dados) |
 
 O FPM Gestão usa uma cópia de `ppgestao/` (sem `api.py`) em `app/backend/ppgestao/`.
