@@ -135,3 +135,30 @@ def test_api_da_rede(clientes):
     assert [n["nome"] for n in arv] == ["Centro-Oeste"] and arv[0]["filhos"] == []
     # o estabelecimento fica livre para outra unidade
     assert _no(trat, h, tipo="unidade", nome="Cuiabá Nova", pai_id=reg, estabelecimento_id=est).status_code == 201
+
+
+def test_a_migracao_cria_as_tabelas_da_rede_antes_das_permissoes(banco, monkeypatch):
+    """`permissoes.sql` cita as tabelas gst_*: se a migração não as criar antes, a publicação para no GRANT."""
+    import asyncio
+    import asyncpg
+    from scripts import migrar
+
+    async def limpo():
+        c = await asyncpg.connect(banco)
+        try:
+            await c.execute("DROP SCHEMA public CASCADE; CREATE SCHEMA public")
+        finally:
+            await c.close()
+
+    asyncio.run(limpo())
+    monkeypatch.setenv("PONTO_BANCO", banco)
+    asyncio.run(migrar.main())
+
+    async def conta():
+        c = await asyncpg.connect(banco)
+        try:
+            return await c.fetchval("SELECT count(*) FROM information_schema.tables WHERE table_name LIKE 'gst_%'")
+        finally:
+            await c.close()
+
+    assert asyncio.run(conta()) == 3

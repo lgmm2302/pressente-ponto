@@ -18,6 +18,7 @@ import asyncpg
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 
+from ppgestao import rede  # noqa: E402
 from ptrp import dados  # noqa: E402
 
 
@@ -29,6 +30,7 @@ async def main() -> None:
     try:
         async with conn.transaction():
             await dados.criar_esquema(conn)
+            await rede.criar_esquema(conn)   # antes das permissões, que citam as tabelas gst_*
             await conn.execute((RAIZ / "scripts" / "permissoes.sql").read_text(encoding="utf-8"))
         tabelas = await conn.fetchval(
             "SELECT count(*) FROM information_schema.tables WHERE table_schema='public'")
