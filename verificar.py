@@ -25,6 +25,12 @@ RAIZ = Path(__file__).resolve().parent
 
 # (arquivo, trecho original, trecho estragado, o que deveria ser pego)
 MUTACOES = [
+    ("ppgestao/rede.py", '"absenteismo": _pct(r.faltas, r.dias_previstos)', '"absenteismo": _pct(r.faltas, r.pessoas)', "rede: absenteísmo com outro denominador"),
+    ("ppgestao/rede.py", "if n.id in por_no and n.tipo != \"regional\":\n            soma = por_no[n.id]", "if False:\n            soma = por_no[n.id]", "rede: o resumo da unidade é ignorado"),
+    ("ppgestao/rede.py", '"setor": ("unidade",)', '"setor": (None, "regional", "unidade")', "rede: setor fora de unidade"),
+    ("ppgestao/rede.py", 'WHERE id = $1 AND rede_id = $2", pai_id, rede_id)', 'WHERE id = $1", pai_id)', "rede: pendurar nó em outra rede"),
+    ("ppgestao/rede.py", "AND desde <= $2 ORDER BY cpf, desde DESC, id DESC", "ORDER BY cpf, desde DESC, id DESC", "rede: lotação futura valendo hoje"),
+    ("ppgestao/rede.py", 'return "com_proposta" if r.tem_proposta else "sem_proposta"', 'return "com_proposta"', "rede: unidade sem proposta passa por pronta"),
     ("reppp/formato.py", "crc = (crc >> 1) ^ 0x8408", "crc = (crc >> 1) ^ 0xA001", "CRC-16 com outro polinômio"),
     ("reppp/formato.py", '(inicio_da_linha + (hash_anterior or ""))', "(inicio_da_linha)", "hash sem encadear o anterior"),
     ("reppp/formato.py", '("1" if offline else "0")', '("0" if offline else "1")', "off-line invertido"),

@@ -16,6 +16,7 @@ from contextlib import asynccontextmanager
 from datetime import date, datetime
 
 import asyncpg
+from ppgestao import rede as _rede
 from fastapi import Depends, FastAPI, Header, HTTPException, Response
 from pydantic import BaseModel, Field
 
@@ -120,6 +121,7 @@ def criar_app(config: Config | None = None, assinador: assinatura.Assinador | No
         if cfg.criar_esquema:
             async with estado["pool"].acquire() as c:
                 await dados.criar_esquema(c)
+                await _rede.criar_esquema(c)
         estado["assinador"] = assinador or assinatura.do_ambiente()
         yield
         await estado["pool"].close()
@@ -249,4 +251,9 @@ def criar_app(config: Config | None = None, assinador: assinatura.Assinador | No
                                     registro.hash_da_chave(chave)) is not None
 
     app.include_router(_gestao(_chave_vale))
+    # A rede (regionais, unidades, setores, lotações e a soma por nó) — a única parte da gestão que guarda
+    # estado: tabelas `gst_*`, com a chave própria da rede (X-Chave-Rede).
+    from ppgestao.rede_api import roteador as _rotas_da_rede
+
+    app.include_router(_rotas_da_rede(conexao, cfg.chave_admin))
     return app
