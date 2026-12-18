@@ -114,6 +114,12 @@ MUTACOES = [
      "IF TG_OP = 'DELETE' THEN", "foto apagável antes do prazo"),
     ("reppp/registro.py", 'problemas.append(f"NSR {r[\'nsr\']}: a prova da batida (local, cerca, foto) foi alterada")',
      "pass", "conferência cega para prova adulterada"),
+    # O conector da FPM (18/12/2026) — `ppgestao/fpm.py`.
+    ("ppgestao/fpm.py", "    if abs(agora - d) > JANELA_S or", "    if", "FPM: assinatura velha aceita"),
+    ("ppgestao/fpm.py", 'nome = e["razao_social"] if e["tipo_identificador"] == 1 else', 'nome = e["razao_social"] if True else',
+     "FPM: nome do empregador pessoa física no resumo"),
+    ("ppgestao/fpm.py", "    return s if len(s) >= SEGREDO_MIN else None", "    return s or None", "FPM: segredo curto liga o conector"),
+    ("ppgestao/fpm.py", '"ativo": e["id"] in usaram,', '"ativo": True,', "FPM: todo estabelecimento contado como ativo"),
 ]
 PLACEBO = ("reppp/formato.py", "Um valor que não cabe no leiaute.", "Um valor que não cabe no layout.",
            "PLACEBO — só um comentário")
