@@ -256,4 +256,10 @@ def criar_app(config: Config | None = None, assinador: assinatura.Assinador | No
     from ppgestao.rede_api import roteador as _rotas_da_rede
 
     app.include_router(_rotas_da_rede(conexao, cfg.chave_admin))
+
+    # O conector da FPM (18/12/2026): o resumo assinado que a FPM Central lê. Nasce desligado
+    # (404 sem PONTO_FPM_SEGREDO); não devolve CPF, CNPJ nem empregado. Ver `ppgestao/fpm.py`.
+    from ppgestao.fpm import roteador as _conector_da_fpm
+
+    app.include_router(_conector_da_fpm(conexao))
     return app

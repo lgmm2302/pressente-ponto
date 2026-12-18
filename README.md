@@ -64,6 +64,21 @@ Cálculo puro e determinístico; quem aprova é uma pessoa.
 
 O FPM Gestão usa uma cópia de `ppgestao/` (sem `api.py`) em `app/backend/ppgestao/`.
 
+## O conector da FPM — `ppgestao/fpm.py`
+
+A FPM Central (o painel da FPM Tech Solutions) lê daqui, uma vez por competência, um
+**resumo assinado**: `GET /fpm/resumo?competencia=AAAA-MM`, no processo do tratamento,
+com `X-FPM-Data` e `X-FPM-Assinatura` (HMAC-SHA256 do segredo, janela de 5 minutos).
+
+| O que vai | O que nunca vai |
+| --- | --- |
+| Cada estabelecimento (id e razão social) e se bateu ponto no mês | CPF, CNPJ, empregado, chave ou hash |
+| `valor_mensal` e `recebido` = null (o PresPonto não cobra) | Nome de empregador pessoa física (vai «Empregador pessoa física nº …») |
+
+Nasce desligado: sem `PONTO_FPM_SEGREDO` (32+ caracteres) a rota responde 404. O mesmo
+segredo vai na plataforma, em `EXXEN_FPM_CONECTOR_PRESPONTO_SEGREDO`, junto com
+`EXXEN_FPM_CONECTOR_PRESPONTO_URL` (o endereço https do tratamento).
+
 ## Como publicar
 
 Os botões ficam em **Actions** no GitHub (copie antes os arquivos de
